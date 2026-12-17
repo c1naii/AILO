@@ -1,0 +1,31 @@
+/dist/
+/.build/
+/release/
+/.agents/
+/.unlazy/
+/.unslop-anything/
+/Obsidian AILO/
+/GATES.md
+/.vs/
+/TestResults/
+/profile/
+/profiles/
+/Cinailo/
+**/*.WebView2/
+**/User Data/
+**/EBWebView/
+**/Local Storage/
+**/IndexedDB/
+**/History
+**/downloads.json
+**/site-permissions.json
+*.user
+*.suo
+*.log
+*.exe
+*.dll
+*.nupkg
+.env
+.env.*
+Thumbs.db
+Desktop.ini

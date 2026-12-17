@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="style.css">
+  <title>AILO</title>
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="widgets.js"></script>
+  <script defer src="preferences.js"></script>
+  <script defer src="search.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="personal-wall.js"></script>
+  <script defer src="voice.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="command" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M9 15h6"/></symbol>
+      <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="1.5"/><path d="m5 18 5-4 3 2 4-5 4 5"/></symbol>
+      <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9M9 2h6m2 5 2-2"/></symbol>
+      <symbol id="note" viewBox="0 0 24 24"><path d="M5 3h14v14l-4 4H5Zm10 18v-4h4M8 8h8m-8 4h6"/></symbol>
+      <symbol id="gamepad" viewBox="0 0 24 24"><path d="M8 7h8c3 0 4 2 5 6l1 3c1 3-2 4-4 2l-3-3H9l-3 3c-2 2-5 1-4-2l1-3c1-4 2-6 5-6Zm-3 5h5m-2.5-2.5v5M16 11h.01M19 13h.01"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m9 12 2 2 4-5"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="minimize" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+      <symbol id="maximize" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol>
+      <symbol id="restoreWindow" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="1"/><path d="M8 5V4h12v12h-1"/></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="reload" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></symbol>
+      <symbol id="libraryIcon" viewBox="0 0 24 24"><path d="M4 4v16m5-16v16m5-16v16m3-15 4 14M3 20h19"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></symbol>
+      <symbol id="stopSquare" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+      <symbol id="brush" viewBox="0 0 24 24"><path d="M9 15 18.5 4c1.2-1.4 3.1.4 2 1.8L11 17m0 0c-.5 3.4-3 4.7-7.5 4 .8-1 1-2.1 1.4-3.5.4-1.7 2.4-3.7 4.1-2.5Z"/></symbol>
+      <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+      <symbol id="gear" viewBox="0 0 24 24"><path d="m9.5 4 .6-2h3.8l.6 2 2.4 1.4 2.1-.5 2 3.4-1.6 1.6v4.2l1.6 1.6-2 3.4-2.1-.5-2.4 1.4-.6 2h-3.8l-.6-2-2.4-1.4-2.1.5-2-3.4 1.6-1.6V9.9L3 8.3l2-3.4 2.1.5Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path d="m12 2.6 3.1 6.1 6.8 1-4.9 4.8 1.1 6.8-6.1-3.2-6.1 3.2L7 14.5 2.1 9.7l6.8-1Z"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+      <symbol id="google" viewBox="0 0 24 24" stroke="none">
+        <path fill="#4285f4" d="M23 12.3q0-1.2-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v3h3.7q3.4-3 3.4-8.6"/>
+        <path fill="#34a853" d="M12 23.3q4.55 0 7.6-2.4l-3.7-3a7 7 0 0 1-10.4-3.7H1.7v3A11.5 11.5 0 0 0 12 23.3"/>
+        <path fill="#fbbc05" d="M5.5 14.2a7 7 0 0 1 0-4.4V6.9H1.7a11.5 11.5 0 0 0 0 10.3Z"/>
+        <path fill="#ea4335" d="M12 5.1q2.85 0 4.8 1.9l3.4-3.4Q16.9.6 12 .6 5 .6 1.7 6.9l3.8 2.9A6.9 6.9 0 0 1 12 5.1"/>
+      </symbol>
+      <symbol id="duck" viewBox="0 0 32 32" stroke="none"><circle fill="#ef5728" cx="16" cy="16" r="16"/><path fill="white" d="M13 30 10 16C3 7 19 3 19 13l-2 6 5 10Z"/><circle cx="14" cy="13" r="1.3" fill="#222"/><path fill="#ffd044" d="M14 16q3-1 12-1l-1 3-10 1Z"/><path fill="#47b640" d="M13 22l8 3v-4l-8 5Z"/></symbol>
+      <symbol id="youtube" viewBox="0 0 32 32" stroke="none"><rect x="1" y="5.5" width="30" height="21" rx="6" fill="#f03"/><path d="M13 11.5v9l8-4.5Z" fill="white"/></symbol>
+      <symbol id="telegram" viewBox="0 0 32 32" stroke="none"><circle cx="16" cy="16" r="15" fill="#29a9eb"/><path fill="white" d="m6 15 18-7q1.6-.4 1.1 1.6l-3 14q-.4 1.4-2 .4l-6-4.4q-1-.8 0-1.8l7-6q.4-.7-.5-.3l-9 5.7q-1 .6-2 .1l-3.6-1q-1.2-.4 0-1.3"/></symbol>
+      <symbol id="gmail" viewBox="0 0 32 32" fill="none" stroke-width="5.5" stroke-linecap="butt"><path d="M4 26V9" stroke="#4285f4"/><path d="M28 26V9" stroke="#34a853"/><path d="M4 8l12 9L28 8" stroke="#ea4335" stroke-linejoin="miter"/><path d="M4 13V8l3 2" stroke="#c5221f" stroke-linejoin="round"/><path d="M28 13V8l-3 2" stroke="#fbbc04" stroke-linejoin="round"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24" stroke="none" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    </defs>
+  </svg>
+  <div id="wall" aria-hidden="true"></div>
+  <header>
+    <div class="strip">
+      <div id="tabRail">
+        <button id="tabsLeft" class="tabArrow" data-icon="left" aria-label="Вкладки слева" hidden></button>
+        <div id="tabs" role="tablist" aria-label="Вкладки"></div>
+        <button id="tabsRight" class="tabArrow" data-icon="right" aria-label="Вкладки справа" hidden></button>
+      </div>
+      <button data-action="new" data-icon="plus" aria-label="Новая вкладка (Ctrl+T)"></button>
+      <div class="drag"></div>
+      <div class="windows">
+        <button data-action="min" data-icon="minimize" aria-label="Свернуть"></button>
+        <button data-action="max" data-icon="maximize" aria-label="Развернуть"></button>
+        <button data-action="exit" data-icon="close" aria-label="Закрыть окно"></button>
+      </div>
+    </div>
+    <nav>
+      <div class="cluster glass">
+      <button data-action="back" data-icon="left" aria-label="Назад (Alt+←)" disabled></button>
+      <button data-action="forward" data-icon="right" aria-label="Вперёд (Alt+→)" disabled></button>
+      <button data-action="reload" data-icon="reload" aria-label="Обновить (F5)"></button>
+      </div>
+      <form id="addressForm" class="glass">
+        <svg><use href="#search"/></svg>
+        <input id="address" aria-label="Адресная строка" placeholder="Поиск или адрес сайта" spellcheck="false" autocomplete="off" role="combobox" aria-controls="addressMatches" aria-expanded="false" aria-autocomplete="list">
+        <kbd>Ctrl L</kbd>
+        <button type="button" id="voiceAddress" data-icon="mic" aria-label="Диктовать в адресной строке" aria-pressed="false"></button>
+        <button type="button" id="pin" data-icon="star" aria-label="Добавить на стартовую страницу"></button>
+      </form>
+      <div class="cluster glass">
+        <button id="gameToggle" data-icon="gamepad" aria-label="Игровой режим" aria-pressed="false"></button>
+        <button id="libraryButton" data-action="history" data-icon="libraryIcon" aria-label="Библиотека (Ctrl+H)"></button>
+        <button data-action="commands" data-icon="command" aria-label="Команды и вкладки (Ctrl+K)"></button>
+        <button data-action="settings" data-icon="gear" aria-label="Настройки (Ctrl+,)"></button>
+      </div>
+    </nav>
+    <p id="addressVoiceStatus" role="status" hidden></p>
+    <div id="addressMatches" class="matches glass" role="listbox" hidden><div class="matchRows"></div></div>
+    <div class="progress" hidden></div>
+  </header>
+  <main>
+    <section id="home" class="starting">
+      <div class="center">
+        <h1>AILO</h1>
+        <div id="widgetTools" class="glass" hidden>
+          <div id="timepiece"><div id="clockDial" aria-hidden="true"><i></i><i></i></div><div><time id="timeValue"></time><span id="date"></span></div></div>
+          <button id="openTimer" aria-label="Таймер" hidden><svg><use href="#timer"/></svg><span>Таймер</span></button>
+          <button id="openNotes" aria-label="Заметки" hidden><svg><use href="#note"/></svg><span>Заметки</span></button>
+        </div>
+        <div id="searchDock">
+        <form id="searchForm" class="glass">
+          <div class="lens" aria-hidden="true"></div>
+          <button type="button" id="engine" aria-label="Поисковая система" aria-expanded="false"></button>
+          <input id="query" aria-label="Поиск" placeholder="Поиск в Google или введите адрес" autocomplete="off" spellcheck="false" aria-controls="matches" aria-expanded="false" aria-autocomplete="list" role="combobox">
+          <button id="voiceSearch" type="button" data-icon="mic" aria-label="Диктовать в поиске" aria-pressed="false"></button>
+          <button id="submit" data-icon="right" aria-label="Перейти"></button>
+          <div class="menu glass" id="engines" hidden></div>
+        </form>
+          <div class="matches glass" id="matches" role="listbox" hidden><div class="matchRows"></div></div>
+        </div>
+        <p id="voiceStatus" role="status" hidden></p>
+        <div id="links"></div>
+      </div>
+      <button id="openAppearance" class="glass" type="button" data-icon="brush" popovertarget="appearance"
+        aria-label="Оформление AILO"></button>
+      <aside id="appearance" class="glass" popover aria-labelledby="appearanceTitle">
+        <div class="appearanceHead">
+          <h2 id="appearanceTitle">Оформление</h2>
+          <button id="closeAppearance" type="button" data-icon="close" popovertarget="appearance" popovertargetaction="hide" aria-label="Закрыть оформление" autofocus></button>
+        </div>
+        <section>
+          <h3>Внешний вид</h3>
+          <div class="row"><strong>Тема</strong><div class="group">
+            <button data-theme="dark"><svg><use href="#moon"/></svg>Чёрная</button>
+            <button data-theme="light"><svg><use href="#sun"/></svg>Светлая</button>
+          </div></div>
+          <div class="row"><strong>Акцентный цвет</strong><label>Градиент<input type="checkbox" id="gradient" role="switch"></label></div>
+          <div class="colors">
+            <div id="swatches"></div>
+            <label class="picker">Свой цвет<input type="color" id="color1" aria-label="Первый цвет"></label>
+            <input type="color" id="color2" aria-label="Второй цвет">
+          </div>
+          <label class="row">Стеклянные эффекты<input type="checkbox" id="glass" role="switch"></label>
+          <label class="row">Анимации<input type="checkbox" id="motion" role="switch"></label>
+          <div id="appearanceOptions"></div>
+        </section>
+        <section>
+          <h3>Обои</h3>
+          <div class="row walls" id="walls" aria-label="Обои новой вкладки"></div>
+          <button id="selectWallpaper" type="button" class="glass">Выбрать файл…</button>
+          <input id="wallFile" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+          <p id="wallStatus" role="status" hidden></p>
+          <div id="wallContext" class="glass" popover="manual">
+            <button id="renameWallpaper">Переименовать</button>
+            <button id="deleteWallpaper">Удалить</button>
+          </div>
+        </section>
+        <section><h3>Новая вкладка</h3><div id="startOptions"></div></section>
+        <section><h3>Виджеты</h3><div id="widgetOptions"></div></section>
+        <button id="resetAppearance">Сбросить оформление</button>
+      </aside>
+    </section>
+    <section id="library" hidden aria-labelledby="libraryTitle">
+      <div class="sheet librarySheet">
+        <div class="heading"><h2 id="libraryTitle">Библиотека</h2>
+          <label class="filter glass"><svg aria-hidden="true"><use href="#search"/></svg><input id="libraryFilter" aria-label="Поиск по библиотеке" placeholder="Найти" autocomplete="off"></label>
+          <button id="libraryDone" class="primary" data-action="closeCurrent">Готово</button>
+        </div>
+        <div class="libraryNav" aria-label="Разделы библиотеки">
+          <button data-action="history">История</button>
+          <button data-action="downloads">Загрузки</button>
+          <button data-action="bookmarks">Закладки</button>
+        </div>
+        <div class="libraryActions">
+          <button id="addBookmark" hidden>Добавить закладку</button>
+          <button id="clearHistory" hidden>Очистить историю</button>
+        </div>
+        <p id="libraryStatus" role="status" hidden></p>
+        <div id="libraryItems"></div>
+      </div>
+    </section>
+    <section id="settings" hidden>
+      <div class="sheet">
+        <div class="heading"><h2>Настройки</h2>
+          <label class="filter glass"><svg><use href="#search"/></svg><input id="filter" placeholder="Поиск по настройкам" aria-label="Поиск по настройкам" autocomplete="off"></label>
+          <button id="done" class="primary">Готово</button>
+        </div>
+        <div class="columns">
+          <aside>
+            <div id="categories"></div>
+            <button id="reset">Сбросить настройки</button>
+          </aside>
+          <div class="sections">
+          <article data-glyph="play"><h3>Запуск и поиск</h3>
+            <div class="panel glass">
+              <div class="row"><strong>Поисковая система</strong><div id="choices" class="group"></div></div>
+              <div class="row"><span>Браузер по умолчанию</span><button class="systemPrefs" data-action="defaults">Выбрать в Windows</button></div>
+              <div id="launchOptions"></div>
+              <div class="row"><span>Обновления<small id="updateStatus" role="status">Выпуски AILO на GitHub</small></span><button class="systemPrefs" data-action="checkUpdate">Проверить</button></div>
+            </div>
+          </article>
+          <article data-glyph="gamepad"><h3>Игровой режим</h3><div class="panel glass">
+            <div class="row resourceReadout">
+              <div><small>Процессор</small><output id="usageCpu">—</output></div>
+              <div><small>Частная память</small><output id="usageRam">—</output></div>
+            </div>
+            <p id="resourceStatus" hidden></p>
+            <div id="gameOptions"></div>
+          </div></article>
+          <article data-glyph="globe"><h3>Сайты</h3><div class="panel glass" id="siteOptions"></div></article>
+          <article data-glyph="shield"><h3>Конфиденциальность</h3><div class="panel glass">
+            <div id="privacyOptions"></div>
+            <label class="row"><span>Микрофон для голосового поиска</span>
+              <select id="voicePolicy"><option value="ask">Спрашивать</option><option value="allow">Разрешить</option><option value="deny">Запретить</option></select>
+            </label>
+            <div class="row"><span>Устройство и язык диктовки<small id="voiceSettingsSummary"></small></span><button id="manageVoiceDevice" class="systemPrefs">Выбрать</button></div>
+            <div class="row"><span>Разрешения отдельных сайтов</span><button id="managePermissions" class="systemPrefs">Открыть</button></div>
+          </div></article>
+          <article data-glyph="command"><h3>Клавиши</h3><div class="panel glass" id="shortcuts"></div></article>
+          <p id="empty" hidden>Ничего не найдено. Попробуйте другое слово.</p>
+            <div class="info"><span>AILO by Cinailo Corp</span><small>Версия 0.6.0</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <p id="browserNotice" class="glass" role="status" hidden></p>
+  <div id="hint" aria-hidden="true"><span></span></div>
+  <dialog id="wallRemoveDialog" class="glass" aria-labelledby="wallRemoveTitle">
+    <h2 id="wallRemoveTitle">Удалить свои обои?</h2>
+    <p id="wallRemoveName"></p>
+    <div class="actions"><button id="cancelWallRemove" autofocus>Отмена</button><button id="confirmWallRemove" class="primary">Удалить</button></div>
+  </dialog>
+  <dialog id="voiceConsentDialog" class="glass" aria-labelledby="voiceConsentTitle">
+    <h2 id="voiceConsentTitle">Доступ к микрофону</h2>
+    <p>После разрешения вы сможете выбрать микрофон. AILO распознаёт речь на этом ПК.</p>
+    <div class="actions"><button id="voiceDeny" autofocus>Запретить</button><button id="voiceAllow" class="primary">Разрешить</button></div>
+  </dialog>
+  <dialog id="voiceDeviceDialog" class="glass" aria-labelledby="voiceDeviceTitle">
+    <h2 id="voiceDeviceTitle">Микрофон и язык</h2>
+    <label class="row"><span>Микрофон</span><select id="voiceDeviceSelect" disabled></select></label>
+    <label class="row"><span>Язык</span><select id="voiceLanguageSelect"><option value="ru">Русский</option><option value="en">English</option></select></label>
+    <p id="voiceDeviceStatus" role="status" hidden></p>
+    <div class="actions"><button id="voiceDeviceCancel">Отмена</button><button id="voiceDeviceSave" class="primary" disabled>Сохранить</button></div>
+  </dialog>
+  <dialog id="sitePermissionPanel" class="glass" aria-labelledby="sitePermissionTitle">
+    <form method="dialog" class="widgetHeading"><h2 id="sitePermissionTitle">Разрешения сайтов</h2><button aria-label="Закрыть" data-icon="close"></button></form>
+    <div id="permissionItems"></div>
+  </dialog>
+  <dialog id="timerPanel" class="glass widgetPanel" aria-labelledby="timerTitle">
+    <form method="dialog" class="widgetHeading"><h2 id="timerTitle">Таймер</h2><button aria-label="Закрыть таймер" data-icon="close"></button></form>
+    <label class="row">Режим<select id="timerKind" aria-label="Режим таймера"></select></label>
+    <label class="row" id="timerLengthRow"><span>Минуты</span><input id="timerLength" type="number" min="1" max="180" inputmode="numeric"></label>
+    <p id="timerOutput" aria-live="off"></p>
+    <div class="actions"><button id="timerReset">Сбросить</button><button id="timerStart" class="primary">Старт</button></div>
+  </dialog>
+  <dialog id="notesPanel" class="glass widgetPanel" aria-labelledby="notesTitle">
+    <form method="dialog" class="widgetHeading"><h2 id="notesTitle">Заметки</h2><button aria-label="Закрыть заметки" data-icon="close"></button></form>
+    <div class="noteToolbar">
+      <input id="noteSearch" type="search" aria-label="Поиск заметок" placeholder="Поиск заметок">
+      <button id="noteAdd" class="primary" data-icon="plus" aria-label="Новая заметка"></button>
+    </div>
+    <div class="noteGrid">
+      <div id="noteList" aria-label="Список заметок"></div>
+      <section id="noteEditor">
+        <input id="noteTitleInput" aria-label="Заголовок" placeholder="Без названия" maxlength="100">
+        <textarea id="noteText" aria-label="Текст заметки" placeholder="Напишите заметку" maxlength="12000" rows="7"></textarea>
+        <div class="noteActions">
+          <button id="notePin" aria-pressed="false">Закрепить</button>
+          <button id="noteCopy">Копировать</button>
+          <button id="noteRemove">Удалить</button>
+        </div>
+        <small id="noteStatus" role="status"></small>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="commands" class="glass" aria-label="Меню AILO">
+    <label><svg><use href="#search"/></svg><input id="find" aria-label="Поиск вкладок и команд" placeholder="Поиск вкладок и команд" autocomplete="off" autofocus><kbd>Esc</kbd></label>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="bookmarkEditor" class="glass" aria-labelledby="bookmarkTitle">
+    <form id="bookmarkForm">
+      <h2 id="bookmarkTitle">Закладка</h2>
+      <input id="bookmarkName" aria-label="Название" placeholder="Название" maxlength="120">
+      <input id="bookmarkUrl" aria-label="Адрес сайта" placeholder="Адрес сайта" required>
+      <div class="actions"><button type="button" id="cancelBookmark">Отмена</button><button class="primary">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="historyClear" class="glass" aria-labelledby="clearTitle">
+    <form id="clearHistoryForm">
+      <h2 id="clearTitle">Очистить историю</h2>
+      <label class="row">Период<select id="clearPeriod"><option value="1">За последний час</option><option value="24">За сутки</option><option value="all">За всё время</option></select></label>
+      <div class="actions"><button type="button" id="cancelClear">Отмена</button><button class="primary">Очистить</button></div>
+    </form>
+  </dialog>
+  <dialog id="editor" class="glass">
+    <form id="editForm">
+      <h2>Быстрый доступ</h2>
+      <input id="name" placeholder="Название" aria-label="Название" maxlength="32" required>
+      <input id="url" aria-label="Адрес сайта" placeholder="Адрес сайта" required>
+      <div class="actions"><button type="button" id="remove">Убрать</button><button type="button" id="cancel">Отмена</button><button class="primary">Сохранить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<!doctype html>
+<title>AILO test</title>
+<h1>AILO</h1>
+<input id="value">
+<a href="/fixture.html?next">Next</a>
+<a href="/fixture-download.txt" download id="downloadFixture">Download fixture</a>
+<script>
+document.title += location.search;
+sessionStorage.visits = Number(sessionStorage.visits || 0) + 1;
+</script>

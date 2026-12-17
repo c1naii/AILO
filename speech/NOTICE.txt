@@ -1,0 +1,9 @@
+AILO uses Vosk API 0.3.38, vosk-model-small-ru-0.22 and vosk-model-small-en-us-0.15 (Apache License 2.0).
+Vosk API and build sources: https://github.com/alphacep/vosk-api
+Russian model and licensing: https://alphacephei.com/vosk/models
+The Windows binaries are redistributed unmodified from the Vosk NuGet package.
+That package includes libstdc++, libgcc and winpthreads runtime libraries.
+Compiler runtime source and license information:
+https://gcc.gnu.org/git/
+https://www.gnu.org/licenses/gcc-exception-3.1.html
+https://www.mingw-w64.org/source/

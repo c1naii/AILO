@@ -1,0 +1,72 @@
+name: Build and publish AILO
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'c1naii/AILO'
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Validate release version
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF_NAME -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw 'A stable vX.Y.Z tag is required.' }
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $source = Get-Content -Raw 'installer/AILO.iss'
+          if ($source -notmatch ('(?m)^#define AppVersion "' + [regex]::Escape($version) + '"\s*$')) { throw 'Tag and installer version differ.' }
+
+      - name: Run search and update tests
+        shell: powershell
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/public-tree.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node --test tests/search.test.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/update.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Install Inno Setup if needed
+        shell: powershell
+        run: |
+          $compiler = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe")
+          if (!($compiler | Where-Object { Test-Path -LiteralPath $_ })) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+
+      - name: Build Windows installer
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/package.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/identity.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $exe = Get-Item -LiteralPath "release/AILO-Setup-$version-x64.exe"
+          if ($exe.VersionInfo.FileVersion -ne "$version.0" -or $exe.Length -gt 350MB) { throw 'Invalid installer identity.' }
+          Copy-Item -LiteralPath $exe.FullName -Destination 'release/AILO-Setup-x64.exe'
+
+      - name: Publish stable release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME
+          gh release create $tag 'release/AILO-Setup-x64.exe' --verify-tag --draft --title "AILO $($tag.Substring(1))" --generate-notes --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          gh release edit $tag --draft=false --latest --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

@@ -1,0 +1,74 @@
+/* Reveal the wordmark from its centre, then settle the search and shortcuts. */
+@keyframes wordmark {
+  from { clip-path:inset(0 45%); transform:translateY(7px) scale(.93); opacity:0 }
+  65% { clip-path:inset(0); opacity:1 }
+  to { clip-path:inset(0); transform:none }
+}
+@keyframes unfurl {
+  0% { opacity:0; transform:translateY(8px) scale(.91,.97) }
+  66% { opacity:1; transform:translateY(-1px) scale(1.005,1) }
+  100% { transform:none }
+}
+@keyframes lift {
+  from { transform:translateY(13px) scale(.88); opacity:0 }
+  72% { transform:translateY(-1px) scale(1.01); opacity:1 }
+  to { transform:none }
+}
+@keyframes dock {
+  from { opacity:0; translate:-9px; scale:.9 .96 }
+  72% { opacity:1; scale:1.015 1 }
+  to { translate:0; scale:1 }
+}
+@keyframes sheet {
+  from { opacity:0; translate:0 12px }
+  to { opacity:1; translate:0 }
+}
+@keyframes fly {
+  40% { transform:translateX(7px); opacity:0 }
+  41% { transform:translateX(-7px); opacity:0 }
+}
+#home.starting :is(h1,#searchForm,.link,#widgetTools) { animation:none; opacity:.01 }
+h1 { animation:wordmark .48s var(--glide) both }
+#searchForm { animation:unfurl .46s var(--glide) backwards; transition:scale .42s var(--spring) }
+#searchForm:focus-within { scale:1.024 }
+.lens { position:absolute; inset:0; pointer-events:none; border-radius:inherit; overflow:hidden }
+.lens:before {
+  content:""; position:absolute; inset:0 auto 0 0; width:270px; opacity:0;
+  background:radial-gradient(ellipse at 50% 0%,#fff3,transparent 70%);
+  transform:translateX(calc(var(--shine,50%) - 50%));
+  transition:transform .28s var(--glide), opacity .32s;
+}
+#searchForm:hover .lens:before { opacity:.9 }
+#engine svg:last-child { transition:transform .34s var(--spring) }
+#engine[aria-expanded=true] svg:last-child { transform:rotate(180deg) }
+#submit:hover svg { animation:fly .44s var(--glide) }
+#submit { transition:transform .32s var(--spring),box-shadow .3s }
+.link { animation:lift .40s calc(35ms + var(--order) * 29ms) var(--glide) backwards }
+.tile {
+  transition:transform .42s var(--spring),border-color .25s,box-shadow .28s;
+  transform-origin:center 85%;
+}
+.tile > * { transition:transform .45s var(--spring) }
+.link:hover .tile { transform:translateY(-6px) scale(1.07) }
+.link:hover .tile > * { transform:translateY(-1px) scale(1.06) }
+.link:has(+ .link:hover) .tile,.link:hover + .link .tile { transform:translateY(-2px) scale(1.025) }
+.link:active .tile { transform:scale(.94); transition-duration:.1s }
+.tab.entering { animation:dock .27s var(--glide) }
+.matches,.menu,dialog[open] { transform-origin:top center; animation:unfurl .30s var(--glide) }
+#links { transition:opacity .25s,transform .33s var(--glide) }
+#searchForm:has(.matches:not([hidden])) + #links { opacity:0; transform:translateY(12px); pointer-events:none }
+.still .lens { display:none }
+.menu { transform-origin:top left }
+#settings .columns,#widgetTools { animation:sheet .35s var(--glide) }
+.cluster button, .tools button { transition:background-color .25s,transform .28s var(--spring) }
+input[type=checkbox]:before { transition:transform .34s var(--spring) }
+.walls i { transition:transform .32s var(--spring) }
+.walls button:hover i { transform:translateY(-3px) }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important }
+}
+@keyframes openAppearance {
+  from { opacity:0; translate:14px 0 }
+  to { opacity:1; translate:0 0 }
+}
+#appearance:popover-open { animation:openAppearance .19s var(--glide) }
