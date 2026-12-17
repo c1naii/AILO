@@ -12,9 +12,9 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyProduct("AILO")]
 [assembly: AssemblyDescription("Веб-браузер AILO для Windows")]
 [assembly: AssemblyCopyright("© 2026 Cinailo Corp. Все права защищены.")]
-[assembly: AssemblyVersion("0.6.0.0")]
-[assembly: AssemblyFileVersion("0.6.0.0")]
-[assembly: AssemblyInformationalVersion("0.6.0")]
+[assembly: AssemblyVersion("0.6.1.0")]
+[assembly: AssemblyFileVersion("0.6.1.0")]
+[assembly: AssemblyInformationalVersion("0.6.1")]
 
 namespace Ailo
 {

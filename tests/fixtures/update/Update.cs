@@ -59,14 +59,15 @@ namespace Ailo
             Require(!UpdateRelease.VerifyInstaller(installer,version,hash,size),"tampered bytes");
             File.Copy(fixture,installer,true);
             string marker = Path.Combine(dir,"update-test-marker.txt");
-            using (var another = new Mutex(false,UpdateRelease.RunningMutex))
-                Require(UpdateWorker.Install(root,Int32.MaxValue,version,hash,size)==2 && !File.Exists(marker),"browser still running");
-            Require(UpdateWorker.Install(root,Int32.MaxValue,version,new string('0',64),size)==3 && !File.Exists(marker),"tampered installer never starts");
+            string mutex = UpdateRelease.RunningMutex + ".Test." + Guid.NewGuid().ToString("N");
+            using (var another = new Mutex(false,mutex))
+                Require(UpdateWorker.Install(root,Int32.MaxValue,version,hash,size,mutex)==2 && !File.Exists(marker),"browser still running");
+            Require(UpdateWorker.Install(root,Int32.MaxValue,version,new string('0',64),size,mutex)==3 && !File.Exists(marker),"tampered installer never starts");
 
             using (var parent = Process.Start(new ProcessStartInfo("powershell.exe","-NoProfile -Command Start-Sleep -Milliseconds 900")
             { UseShellExecute=false,CreateNoWindow=true }))
             {
-                var installation = System.Threading.Tasks.Task.Run(()=>UpdateWorker.Install(root,parent.Id,version,hash,size));
+                var installation = System.Threading.Tasks.Task.Run(()=>UpdateWorker.Install(root,parent.Id,version,hash,size,mutex));
                 Thread.Sleep(125);
                 Require(!parent.HasExited && !File.Exists(marker),"wait for original process");
                 Require(installation.Result == 0 && File.Exists(marker) && !File.Exists(installer),"install after closure");

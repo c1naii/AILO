@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $app = Get-Item "$PSScriptRoot\..\dist\AILO.exe"
 $v = $app.VersionInfo
-if ($v.FileDescription -ne 'AILO' -or $v.CompanyName -ne 'Cinailo Corp' -or $v.ProductName -ne 'AILO' -or $v.LegalCopyright -notlike '*Cinailo Corp*' -or $v.ProductVersion -ne '0.6.0') { throw 'Incorrect metadata' }
+if ($v.FileDescription -ne 'AILO' -or $v.CompanyName -ne 'Cinailo Corp' -or $v.ProductName -ne 'AILO' -or $v.LegalCopyright -notlike '*Cinailo Corp*' -or $v.ProductVersion -ne '0.6.1') { throw 'Incorrect metadata' }
 Add-Type -AssemblyName System.Drawing
 $icon = [Drawing.Icon]::ExtractAssociatedIcon($app.FullName)
 $bmp = $icon.ToBitmap()

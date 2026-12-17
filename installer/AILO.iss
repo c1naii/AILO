@@ -1,4 +1,4 @@
-#define AppVersion "0.6.0"
+#define AppVersion "0.6.1"
 #define BrowserKey "Software\Clients\StartMenuInternet\AILO"
 #define Caps BrowserKey + "\Capabilities"
 

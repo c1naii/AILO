@@ -3,6 +3,12 @@ name: Build and publish AILO
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable tag to build for verification
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -12,18 +18,21 @@ jobs:
     if: github.repository == 'c1naii/AILO'
     runs-on: windows-2022
     timeout-minutes: 30
+    env:
+      AILO_RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Check out release tag
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Validate release version
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          if ($env:GITHUB_REF_NAME -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw 'A stable vX.Y.Z tag is required.' }
-          $version = $env:GITHUB_REF_NAME.Substring(1)
+          if ($env:AILO_RELEASE_TAG -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw 'A stable vX.Y.Z tag is required.' }
+          $version = $env:AILO_RELEASE_TAG.Substring(1)
           $source = Get-Content -Raw 'installer/AILO.iss'
           if ($source -notmatch ('(?m)^#define AppVersion "' + [regex]::Escape($version) + '"\s*$')) { throw 'Tag and installer version differ.' }
 
@@ -54,18 +63,35 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/identity.ps1
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $version = $env:AILO_RELEASE_TAG.Substring(1)
           $exe = Get-Item -LiteralPath "release/AILO-Setup-$version-x64.exe"
-          if ($exe.VersionInfo.FileVersion -ne "$version.0" -or $exe.Length -gt 350MB) { throw 'Invalid installer identity.' }
+          $info = $exe.VersionInfo
+          $actualVersion = "$($info.FileMajorPart).$($info.FileMinorPart).$($info.FileBuildPart)"
+          if ($actualVersion -ne $version -or "$($info.CompanyName)".Trim() -ne 'Cinailo Corp' -or "$($info.ProductName)".Trim() -ne 'AILO' -or $exe.Length -gt 350MB) {
+            throw "Invalid installer identity for $actualVersion."
+          }
           Copy-Item -LiteralPath $exe.FullName -Destination 'release/AILO-Setup-x64.exe'
 
       - name: Publish stable release
+        if: github.event_name == 'push'
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $tag = $env:GITHUB_REF_NAME
+          $tag = $env:AILO_RELEASE_TAG
+          $known = gh release list --limit 100 --json tagName --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (($known | ConvertFrom-Json) | Where-Object { $_.tagName -eq $tag }) {
+            $existing = gh release view $tag --json isDraft,assets --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $release = $existing | ConvertFrom-Json
+            if (!$release.isDraft -and ($release.assets | Where-Object { $_.name -eq 'AILO-Setup-x64.exe' })) {
+              Write-Output "Release $tag is already published."
+              exit 0
+            }
+            throw "Release $tag already exists but is incomplete."
+          }
           gh release create $tag 'release/AILO-Setup-x64.exe' --verify-tag --draft --title "AILO $($tag.Substring(1))" --generate-notes --repo $env:GITHUB_REPOSITORY
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           gh release edit $tag --draft=false --latest --repo $env:GITHUB_REPOSITORY

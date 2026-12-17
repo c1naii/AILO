@@ -9,8 +9,8 @@ $tests = Join-Path $work 'UpdateTests.exe'
 @'
 using System.IO;
 using System.Reflection;
-[assembly: AssemblyCompany("Cinailo Corp")]
-[assembly: AssemblyProduct("AILO")]
+[assembly: AssemblyCompany("Cinailo Corp   ")]
+[assembly: AssemblyProduct("AILO   ")]
 [assembly: AssemblyFileVersion("12.34.56.0")]
 internal static class Fixture {
     private static void Main() { File.WriteAllText("update-test-marker.txt","installed"); }

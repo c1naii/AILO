@@ -16,7 +16,8 @@ namespace Ailo
             return Install(UpdateRelease.CacheRoot(),parent,UpdateRelease.StableVersion(args[1]),args[2],size);
         }
 
-        internal static int Install(string root, int parent, Version version, string hash, long size)
+        internal static int Install(string root, int parent, Version version, string hash, long size,
+            string runningMutex = UpdateRelease.RunningMutex)
         {
             if (version == null || !UpdateRelease.ValidHash(hash)) return 1;
             string folder = Path.Combine(root,version.ToString(3));
@@ -30,7 +31,7 @@ namespace Ailo
                 }
                 catch (ArgumentException) { }
                 Mutex running;
-                if (Mutex.TryOpenExisting(UpdateRelease.RunningMutex,out running))
+                if (Mutex.TryOpenExisting(runningMutex,out running))
                 {
                     running.Dispose();
                     return 2;

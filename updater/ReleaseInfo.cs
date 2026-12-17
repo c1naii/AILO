@@ -94,7 +94,8 @@ namespace Ailo
                 if (!String.Equals(actual,hash,StringComparison.OrdinalIgnoreCase)) return false;
                 var file = FileVersionInfo.GetVersionInfo(path);
                 return file.FileMajorPart == version.Major && file.FileMinorPart == version.Minor &&
-                    file.FileBuildPart == version.Build && file.CompanyName == "Cinailo Corp" && file.ProductName == "AILO";
+                    file.FileBuildPart == version.Build && (file.CompanyName ?? "").Trim() == "Cinailo Corp" &&
+                    (file.ProductName ?? "").Trim() == "AILO";
             }
         }
     }
